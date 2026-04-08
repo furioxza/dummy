@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You
+
+❤
+
+</title>
+
+<link href="https://fonts.googleapis.com/css2?
+family=Quicksand:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+body {
+margin: 0;
+font-family: 'Quicksand', sans-serif;
+background: #fff7fb;
+color: #5a5a5a;
+text-align: center;
+overflow-x: hidden;
+}
+/* Pages */
+.page { display: none; padding: 40px; }
+.active { display: block; }
+/* Buttons */
+button {
+padding: 12px 25px;
+border: none;
+border-radius: 25px;
+background: #ff8fab;
+color: white;
+cursor: pointer;
+font-size: 16px;
+transition: 0.3s;
+}
+button:hover { transform: scale(1.08); }
+/* Input */
+input {
+padding: 10px;
+border-radius: 15px;
+border: 1px solid #ffc2d1;
+
+}
+/* Titles */
+h1, h2 {
+font-family: 'Great Vibes', cursive;
+}
+/* Floating hearts */
+.heart {
+position: fixed;
+bottom: -10px;
+font-size: 20px;
+animation: floatUp 6s linear infinite;
+opacity: 0.6;
+}
+@keyframes floatUp {
+0% {transform: translateY(0);}
+100% {transform: translateY(-100vh);}
+}
+/* Gifts */
+.gifts { display: flex; justify-content: center; gap: 20px; margin-top: 30px; }
+.gift { font-size: 50px; cursor: pointer; transition: 0.3s; }
+.gift:hover { transform: scale(1.2); }
+/* Cake */
+#cake { font-size: 80px; margin-top: 20px; }
+#countdown { font-size: 40px; margin-top: 20px; }
+/* Letter */
+.letter {
+max-width: 600px;
+margin: auto;
+background: white;
+padding: 25px;
+border-radius: 20px;
+box-shadow: 0 4px 15px rgba(255,143,171,0.2);
+}
+/* Polaroid */
+.polaroid {
+
+display: inline-block;
+background: white;
+padding: 10px 10px 25px;
+margin: 15px;
+border-radius: 10px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+transform: rotate(-2deg);
+transition: 0.3s;
+}
+.polaroid:nth-child(even) { transform: rotate(2deg); }
+.polaroid:hover { transform: scale(1.08); }
+.polaroid img {
+width: 150px;
+height: 150px;
+object-fit: cover;
+border-radius: 5px;
+}
+/* Confetti */
+.confetti {
+position: fixed;
+width: 10px;
+height: 10px;
+top: 0;
+animation: fall 3s linear infinite;
+}
+@keyframes fall {
+to { transform: translateY(100vh); }
+}
+</style>
+</head>
+<body>
+<!-- FLOATING HEARTS -->
+<script>
+for(let i=0;i<15;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerText="💖";
+
+h.style.left=Math.random()*100+"%";
+h.style.animationDuration=(3+Math.random()*3)+"s";
+document.body.appendChild(h);
+}
+</script>
+<!-- PASSWORD PAGE -->
+<div class="page active" id="loginPage">
+<h1>Hey you
+
+💕
+
+</h1>
+
+<p>Only you can unlock this...</p>
+<input type="password" id="passwordInput" placeholder="Enter password">
+<br><br>
+
+<button onclick="checkPassword()">Unlock
+
+🔐
+
+</button>
+
+<p onclick="showHint()" style="cursor:pointer; color:#ff8fab;">Need a hint?</p>
+<p id="hint"></p>
+</div>
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+<h1>Happy Birthday
+
+❤
+
+</h1>
+<p>I made this just for you...</p>
+<button onclick="nextPage(2)">Start
+
+🎁
+
+</button>
+
+</div>
+<!-- GIFTS -->
+<div class="page" id="page2">
+<h2>Open your gifts
+
+🎁
+
+</h2>
+
+<div class="gifts">
+<div class="gift" onclick="showGift('i am sorry for all the times i hurt you, i promise to be better and make you happy always❤')">
+
+🎁 
+
+</div>
+<div class="gift" onclick="showGift('i promise to always be there for you, in good times and bad❤')">
+🎁
+</div>
+<div class="gift" onclick="showGift('i love you so much and i hope you have a great day and you will always be my princess❤')"> 
+🎁
+</div>
+
+
+</div>
+<p id="giftMessage"></p>
+<button onclick="nextPage(3)">Next
+
+🎂
+
+</button>
+
+</div>
+<!-- CAKE -->
+<div class="page" id="page3">
+
+<h2>Make a wish
+
+🎂
+
+</h2>
+
+<button onclick="startCountdown()">Start</button>
+<div id="countdown"></div>
+<div id="cake">
+
+🎂 
+
+</div>
+<p id="cakeMessage"></p>
+<button onclick="nextPage(4)">Next
+
+💌
+
+</button>
+
+</div>
+<!-- LETTER -->
+<div class="page" id="page4">
+<h2>For You
+
+💌
+
+</h2>
+<div class="letter">
+<p>Oyyeee DUMMY!HAAPY BIRTHDAY TO YOUUUU!🎉🎉🎉! I love you so damn much uk i really never thought ki such a wonderful like really great person(you) will me mine!! Like uk i feel so happy with you and i love you so much ki mai btaa ni skti u made me the happiest and in sha allah on your next birthday wee will be together and then i will surely make your day happy 
+and special like you are to me!! I love you so much and i hope you have a great day and a great year ahead!! Happy birthday again my love❤
+</p>
+</div>
+<button onclick="nextPage(5)">Next
+
+📸
+
+</button>
+
+</div>
+<!-- GALLERY -->
+<div class="page" id="page5">
+<h2>Us
+
+📸
+
+</h2>
+<div class="polaroid">
+<img src="IMG_5286.PNG">
+<p>"perfect match hehe
+💕
+
+</p>
+
+</div>
+<div class="polaroid">
+<img src="IMG_5287.PNG">
+<p>my baby's all grownup
+
+🥺
+
+</p>
+
+</div>
+<div class="polaroid">
+<img src="IMG_5289.jpg">
+<p>i love this one the most!
+
+❤
+
+</p>
+
+</div>
+<button onclick="nextPage(6)">Next
+
+🎵
+
+</button>
+
+</div>
+<!-- MUSIC -->
+<div class="page" id="page6">
+
+<h2>Our Song
+
+🎵
+
+</h2>
+<audio controls>
+<source src="Tere Hawaale Laal Singh Chaddha 128 Kbps.mp3" type="audio/mpeg">
+</audio>
+<br><br>
+<button onclick="nextPage(1)">Replay
+
+❤
+
+</button>
+<p>jo bhi hai sab meraaaa TERE HAWALE kar diyaa....</p>
+</div>
+<script>
+function nextPage(n){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('page'+n).classList.add('active');
+}
+/* Password */
+function checkPassword(){
+let pass=document.getElementById("passwordInput").value;
+if(pass==="1208"){
+document.getElementById("loginPage").classList.remove("active");
+document.getElementById("page1").classList.add("active");
+} else {
+alert("Wrong password 😭");
+
+}
+}
+function showHint(){
+document.getElementById("hint").innerText="Day when we were US!";
+}
+/* Gifts */
+function showGift(msg){
+document.getElementById("giftMessage").innerText=msg;
+}
+/* Cake */
+function startCountdown(){
+let count=3;
+let el=document.getElementById("countdown");
+el.innerText=count;
+let interval=setInterval(()=>{
+
+count--;
+if(count>0){
+el.innerText=count;
+} else if(count===0){
+el.innerText="BLOW 💨";
+
+} else {
+clearInterval(interval);
+document.getElementById("cake").innerHTML="🎂";
+
+document.getElementById("cakeMessage").innerText="I love you ❤";
+
+launchConfetti();
+}
+},1000);
+}
+/* Confetti */
+function launchConfetti(){
+for(let i=0;i<50;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"%";
+c.style.background=["#ff8fab","#ffc2d1","#bde0fe"][Math.floor(Math.random()*3)];
+c.style.animationDuration=(2+Math.random()*2)+"s";
+document.body.appendChild(c);
+}
+}
+</script>
+</body>
+</html>
